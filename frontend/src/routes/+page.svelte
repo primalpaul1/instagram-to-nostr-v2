@@ -8,11 +8,15 @@
   import ProgressStepNIP46 from '$lib/components/steps/ProgressStepNIP46.svelte';
   import ProposalCreatedStep from '$lib/components/steps/ProposalCreatedStep.svelte';
   import CompleteStep from '$lib/components/steps/CompleteStep.svelte';
+  import ComingSoon from '$lib/components/ComingSoon.svelte';
   import { wizard } from '$lib/stores/wizard';
+  import { MIGRATION_PAUSED } from '$lib/migrationStatus';
 </script>
 
 <WizardLayout>
-  {#if $wizard.step === 'handle'}
+  {#if MIGRATION_PAUSED}
+    <ComingSoon />
+  {:else if $wizard.step === 'handle'}
     <HandleStep />
   {:else if $wizard.step === 'keys'}
     <KeysStep />

@@ -240,115 +240,6 @@
       </div>
     </section>
 
-    <!-- BRING YOUR CONTENT -->
-    <section class="section migrate-section">
-      <div class="migrate-badge">Free · Takes 2 minutes</div>
-      <h2>Bring your content to Primal</h2>
-      <p class="section-sub">Your posts don't have to stay trapped. We'll move them to your new Primal profile so you don't start from zero — completely free, no signup required.</p>
-
-      <div class="migrate-steps">
-        <div class="migrate-step">
-          <div class="migrate-step-num">1</div>
-          <div class="migrate-step-text">
-            <strong>Enter your handle</strong>
-            <span>We find your public Instagram posts</span>
-          </div>
-        </div>
-
-        <!-- Visual mockup of the input UI -->
-        <div class="mockup-input">
-          <div class="mockup-tabs">
-            <div class="mockup-tab mockup-tab-active">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1.5" fill="currentColor" stroke="none"/></svg>
-              Insta
-            </div>
-            <div class="mockup-tab">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A5.32 5.32 0 0 0 4.05 15a5.32 5.32 0 0 0 5.32 4.67A5.32 5.32 0 0 0 14.7 14V8.28a8.33 8.33 0 0 0 4.89 1.58V6.69z"/></svg>
-              TikTok
-            </div>
-            <div class="mockup-tab">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              Twitter
-            </div>
-          </div>
-          <div class="mockup-field">
-            <span class="mockup-at">@</span>
-            <span class="mockup-handle">paulinthejungle</span>
-            <span class="mockup-cursor"></span>
-          </div>
-        </div>
-        <div class="migrate-step">
-          <div class="migrate-step-num">2</div>
-          <div class="migrate-step-text">
-            <strong>Pick your favorites</strong>
-            <span>Choose which posts to bring over</span>
-          </div>
-        </div>
-
-        <!-- Animated post selection mockup -->
-        <div class="mockup-grid" aria-hidden="true">
-          {#each [1,2,3,4,5,6,7,8] as n, i}
-            <div class="mockup-post" style="animation-delay: {0.8 + i * 0.6}s">
-              <img src="/thumb-{n}.jpg" alt="" class="mockup-thumb-img" loading="lazy" />
-              <div class="mockup-check" style="animation-delay: {0.8 + i * 0.6}s">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5">
-                  <path d="M20 6L9 17l-5-5"/>
-                </svg>
-              </div>
-            </div>
-          {/each}
-        </div>
-
-        <div class="migrate-step">
-          <div class="migrate-step-num">3</div>
-          <div class="migrate-step-text">
-            <strong>They appear on Primal</strong>
-            <span>Your content, permanently yours</span>
-          </div>
-        </div>
-
-        <!-- Primal profile mockup -->
-        <div class="mockup-profile" aria-hidden="true">
-          <div class="mockup-profile-banner">
-            <img src="/primal-banner.jpg" alt="" class="mockup-banner-img" loading="lazy" />
-            <div class="mockup-profile-banner-fade"></div>
-          </div>
-          <div class="mockup-profile-body">
-            <div class="mockup-profile-header">
-              <img src="/primal-avatar.jpg" alt="" class="mockup-profile-avatar" loading="lazy" />
-              <div class="mockup-profile-info">
-                <div class="mockup-profile-name">
-                  paul keating
-                  <svg class="mockup-verified" width="14" height="14" viewBox="0 0 24 24" fill="#8B5CF6"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#8B5CF6" stroke-width="1.5" fill="rgba(139,92,246,0.15)"/><path d="M9 12l2 2 4-4" stroke="#8B5CF6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </div>
-                <div class="mockup-profile-handle">paul@primal.net</div>
-              </div>
-            </div>
-            <div class="mockup-profile-stats">
-              <div class="mockup-stat"><strong>2,794</strong><span>notes</span></div>
-              <div class="mockup-stat"><strong>3,793</strong><span>replies</span></div>
-              <div class="mockup-stat"><strong>6</strong><span>reads</span></div>
-              <div class="mockup-stat mockup-stat-active"><strong>1,076</strong><span>media</span></div>
-            </div>
-            <div class="mockup-profile-media">
-              {#each [1,2,3,4] as n}
-                <div class="mockup-media-item">
-                  <img src="/thumb-{n}.jpg" alt="" loading="lazy" />
-                </div>
-              {/each}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <a href="/" class="primary-btn migrate-btn">
-        Migrate My Instagram
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-      </a>
-    </section>
-
     <!-- FAQ -->
     <section class="section faq-section">
       <h2>Common questions</h2>
@@ -445,8 +336,8 @@
 
     <!-- DOWNLOAD PRIMAL -->
     <section class="section download-section">
-      <h2>Want to start fresh?</h2>
-      <p class="section-sub">Download Primal and start posting. You can import your content later.</p>
+      <h2>Get Primal</h2>
+      <p class="section-sub">Download Primal and start posting.</p>
       <div class="app-links app-links-center">
         <a href="https://apps.apple.com/us/app/primal/id1673134518" target="_blank" rel="noopener noreferrer" class="app-badge">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -509,17 +400,6 @@
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-      <h2>Ready to own your posts?</h2>
-      <p>Start by bringing your Instagram content over. It takes about 2 minutes.</p>
-      <a href="/" class="primary-btn">
-        Migrate My Instagram
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-      </a>
-    </section>
   </main>
 
   <div class="signup-section">
@@ -830,157 +710,6 @@
   }
   .quote-source { font-size: 0.85rem; }
 
-  /* ---- MIGRATE / STEPS ---- */
-  .migrate-badge {
-    display: inline-block;
-    background: #ffff66;
-    border: 1px solid #000;
-    padding: 0.15rem 0.5rem;
-    font-size: 0.85rem;
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-  }
-  .migrate-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin: 0.75rem 0;
-  }
-  .migrate-step {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-  }
-  .migrate-step-num {
-    flex: none;
-    width: 1.75rem; height: 1.75rem;
-    background: #00008B;
-    color: #fff;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: bold;
-    font-family: "Times New Roman", serif;
-  }
-  .migrate-step-text strong {
-    display: block;
-    font-weight: bold;
-  }
-  .migrate-step-text span {
-    font-size: 0.9375rem;
-    color: #444;
-  }
-
-  /* Mockups: render as simple framed boxes */
-  .mockup-input,
-  .mockup-grid,
-  .mockup-profile {
-    background: #fff;
-    border: 1px solid #000;
-    padding: 0.5rem;
-    margin: 0.5rem 0;
-  }
-  .mockup-tabs { display: flex; gap: 0.25rem; margin-bottom: 0.4rem; }
-  .mockup-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.15rem 0.4rem;
-    border: 1px solid #777;
-    background: #eee;
-    font-size: 0.85rem;
-  }
-  .mockup-tab-active { background: #ffff66; font-weight: bold; }
-  .mockup-field {
-    display: flex; align-items: center;
-    background: #fff;
-    border: 1px inset #999;
-    padding: 0.25rem 0.5rem;
-    font-family: "Courier New", monospace;
-  }
-  .mockup-at { color: #888; }
-  .mockup-cursor {
-    display: inline-block; width: 1px; height: 1em;
-    background: #000; margin-left: 2px;
-    animation: blink 1s steps(2) infinite;
-  }
-  @keyframes blink { to { visibility: hidden; } }
-
-  .mockup-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.25rem;
-  }
-  .mockup-post {
-    position: relative;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border: 1px solid #777;
-  }
-  .mockup-thumb-img { width: 100%; height: 100%; object-fit: cover; }
-  .mockup-check {
-    position: absolute; top: 4px; right: 4px;
-    width: 16px; height: 16px;
-    background: #006400;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .mockup-profile-banner {
-    position: relative;
-    aspect-ratio: 3 / 1;
-    overflow: hidden;
-    border: 1px solid #999;
-  }
-  .mockup-banner-img { width: 100%; height: 100%; object-fit: cover; }
-  .mockup-profile-banner-fade { display: none; }
-  .mockup-profile-body { padding-top: 0.5rem; }
-  .mockup-profile-header { display: flex; align-items: center; gap: 0.5rem; }
-  .mockup-profile-avatar {
-    width: 48px; height: 48px;
-    border-radius: 50%;
-    border: 1px solid #444;
-  }
-  .mockup-profile-name {
-    display: flex; align-items: center; gap: 0.3rem;
-    font-weight: bold;
-  }
-  .mockup-profile-handle { font-size: 0.85rem; color: #555; }
-  .mockup-profile-stats {
-    display: flex; gap: 1rem;
-    margin: 0.5rem 0;
-    border-top: 1px dashed #999;
-    border-bottom: 1px dashed #999;
-    padding: 0.4rem 0;
-    font-size: 0.85rem;
-  }
-  .mockup-stat strong { display: block; }
-  .mockup-stat-active strong { color: #00008B; }
-  .mockup-profile-media {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.25rem;
-  }
-  .mockup-media-item { aspect-ratio: 1; overflow: hidden; border: 1px solid #777; }
-  .mockup-media-item img { width: 100%; height: 100%; object-fit: cover; }
-
-  /* ---- BUTTONS ---- */
-  .primary-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: #00008B;
-    color: #fff;
-    padding: 0.5rem 1rem;
-    border: 1px solid #000;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 1rem;
-    font-weight: bold;
-    text-decoration: none;
-    margin: 0.75rem 0;
-  }
-  .primary-btn:hover { background: #000060; color: #fff; }
-  .primary-btn:visited { color: #fff; }
-
   /* ---- APP BADGES ---- */
   .app-links {
     display: flex;
@@ -1078,15 +807,6 @@
     border-radius: 50%;
   }
   .swipe-hint span.active { background: #00008B; }
-
-  /* ---- FINAL CTA ---- */
-  .final-cta {
-    text-align: center;
-    padding: 1.5rem 0 1rem;
-    border-top: 2px solid #000;
-    margin-top: 1.5rem;
-  }
-  .final-cta h2 { border-bottom: none; }
 
   /* ---- SIGNUP ---- */
   .signup-section {
