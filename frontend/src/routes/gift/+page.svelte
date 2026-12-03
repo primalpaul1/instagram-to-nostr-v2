@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isPlatformEnabled, PLATFORM_DISABLED_HINT } from '$lib/migrationStatus';
   type Step = 'input' | 'fetching' | 'select' | 'creating' | 'done';
   type PostType = 'reel' | 'image' | 'carousel' | 'text';
 
@@ -1017,6 +1018,9 @@
               class="platform-btn"
               class:active={platform === 'tiktok'}
               on:click={() => platform = 'tiktok'}
+              disabled={!isPlatformEnabled('tiktok')}
+              title={isPlatformEnabled('tiktok') ? undefined : PLATFORM_DISABLED_HINT}
+              aria-disabled={!isPlatformEnabled('tiktok')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
@@ -1028,6 +1032,9 @@
               class="platform-btn"
               class:active={platform === 'twitter'}
               on:click={() => platform = 'twitter'}
+              disabled={!isPlatformEnabled('twitter')}
+              title={isPlatformEnabled('twitter') ? undefined : PLATFORM_DISABLED_HINT}
+              aria-disabled={!isPlatformEnabled('twitter')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -1039,6 +1046,9 @@
               class="platform-btn"
               class:active={platform === 'rss'}
               on:click={() => platform = 'rss'}
+              disabled={!isPlatformEnabled('rss')}
+              title={isPlatformEnabled('rss') ? undefined : PLATFORM_DISABLED_HINT}
+              aria-disabled={!isPlatformEnabled('rss')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
@@ -1236,6 +1246,9 @@
                       class="platform-btn-small"
                       class:active={postsPlatform === 'tiktok'}
                       on:click={() => postsPlatform = 'tiktok'}
+                      disabled={!isPlatformEnabled('tiktok')}
+                      title={isPlatformEnabled('tiktok') ? undefined : PLATFORM_DISABLED_HINT}
+                      aria-disabled={!isPlatformEnabled('tiktok')}
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
@@ -1247,6 +1260,9 @@
                       class="platform-btn-small"
                       class:active={postsPlatform === 'twitter'}
                       on:click={() => postsPlatform = 'twitter'}
+                      disabled={!isPlatformEnabled('twitter')}
+                      title={isPlatformEnabled('twitter') ? undefined : PLATFORM_DISABLED_HINT}
+                      aria-disabled={!isPlatformEnabled('twitter')}
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -1665,6 +1681,9 @@
                     class="platform-btn-small"
                     class:active={morePostsPlatform === 'tiktok'}
                     on:click={() => morePostsPlatform = 'tiktok'}
+                    disabled={!isPlatformEnabled('tiktok')}
+                    title={isPlatformEnabled('tiktok') ? undefined : PLATFORM_DISABLED_HINT}
+                    aria-disabled={!isPlatformEnabled('tiktok')}
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
@@ -1676,6 +1695,9 @@
                     class="platform-btn-small"
                     class:active={morePostsPlatform === 'twitter'}
                     on:click={() => morePostsPlatform = 'twitter'}
+                    disabled={!isPlatformEnabled('twitter')}
+                    title={isPlatformEnabled('twitter') ? undefined : PLATFORM_DISABLED_HINT}
+                    aria-disabled={!isPlatformEnabled('twitter')}
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -2177,8 +2199,13 @@
     transition: all 0.15s ease;
   }
 
-  .platform-btn:hover {
+  .platform-btn:hover:not(:disabled) {
     border-color: var(--text-secondary);
+  }
+
+  .platform-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   .platform-btn.active {
@@ -3453,9 +3480,14 @@
     transition: all 0.2s ease;
   }
 
-  .platform-btn-small:hover {
+  .platform-btn-small:hover:not(:disabled) {
     border-color: var(--border-light);
     color: var(--text-primary);
+  }
+
+  .platform-btn-small:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   .platform-btn-small.active {

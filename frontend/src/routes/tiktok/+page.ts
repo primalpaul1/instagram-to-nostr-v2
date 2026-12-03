@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
-import { MIGRATION_PAUSED } from '$lib/migrationStatus';
+import { MIGRATION_PAUSED, isPlatformEnabled } from '$lib/migrationStatus';
 
-// While the migration tool is paused, send visitors to the "coming back soon" homepage.
+// Send visitors to the homepage while the tool is paused or this platform is off.
 export function load() {
-  if (MIGRATION_PAUSED) redirect(307, '/');
+  if (MIGRATION_PAUSED || !isPlatformEnabled('tiktok')) redirect(307, '/');
 }
