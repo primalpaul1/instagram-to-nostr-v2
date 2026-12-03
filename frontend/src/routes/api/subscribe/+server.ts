@@ -2,6 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { addSubscriber } from '$lib/server/db';
 import { sendWelcomeEmail } from '$lib/server/welcomeEmail';
+import { syncContact } from '$lib/server/resendContacts';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PLACEMENT_REGEX = /^[a-z-]{1,24}$/;
@@ -50,8 +51,11 @@ export const POST: RequestHandler = async ({ request }) => {
     source += ':' + body.placement;
   }
 
-  // Only brand-new addresses get the welcome email; don't hold up the response for it
-  if (addSubscriber(email, source)) {
+  // SQLite is the backup copy; the list itself lives in Resend. Don't hold up the response for either call.
+  const isNew = addSubscriber(email, source);
+  syncContact(email, source, isNew);
+  // Only brand-new addresses get the welcome email
+  if (isNew) {
     sendWelcomeEmail(email, source);
   }
   return json({ success: true }, { headers });
