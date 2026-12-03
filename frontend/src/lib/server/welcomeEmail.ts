@@ -15,8 +15,13 @@ export function isValidUnsubscribeToken(email: string, token: string): boolean {
   return timingSafeEqual(Buffer.from(unsubscribeToken(email), 'hex'), Buffer.from(token, 'hex'));
 }
 
-function unsubscribeUrl(email: string): string {
-  return `${BASE_URL}/unsubscribe?e=${encodeURIComponent(email)}&t=${unsubscribeToken(email)}`;
+// paulinthejungle.com is a static site, so its unsubscribe links go to a subdomain that
+// the web server proxies to this app's /unsubscribe page
+const PAULINTHEJUNGLE_LINKS_URL = 'https://links.paulinthejungle.com';
+
+function unsubscribeUrl(email: string, source: string): string {
+  const base = source.startsWith('paulinthejungle') ? PAULINTHEJUNGLE_LINKS_URL : BASE_URL;
+  return `${base}/unsubscribe?e=${encodeURIComponent(email)}&t=${unsubscribeToken(email)}`;
 }
 
 interface WelcomeCopy {
@@ -39,7 +44,7 @@ function copyFor(source: string): WelcomeCopy {
       // Written by Paul, kept as a plain personal note: no heading, links or sign-off
       paragraphs: [
         "Hey it's Paul, thanks for subscribing.",
-        "I'll occasionally shoot out a hand written email for things I deem worth your precious time. Feel free to contact me by replying to this email."
+        "I'll occasionally shoot out a handwritten email for things I deem worth your precious time. Feel free to contact me by replying to this email."
       ],
       signedUpAt: 'paulinthejungle.com'
     };
@@ -109,7 +114,7 @@ export async function sendWelcomeEmail(email: string, source: string): Promise<b
   }
 
   const c = copyFor(source);
-  const unsubscribe = unsubscribeUrl(email);
+  const unsubscribe = unsubscribeUrl(email, source);
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
