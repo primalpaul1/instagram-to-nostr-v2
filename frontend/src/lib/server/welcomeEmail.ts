@@ -33,7 +33,7 @@ interface WelcomeCopy {
 function copyFor(source: string): WelcomeCopy {
   if (source.startsWith('paulinthejungle')) {
     return {
-      from: 'Paul <paul@ownyourposts.com>',
+      from: 'Paul <paul@paulinthejungle.com>',
       replyTo: 'paul@primal.net',
       subject: "You're on the list",
       // Written by Paul, kept as a plain personal note: no heading, links or sign-off
